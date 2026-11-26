@@ -434,6 +434,12 @@ public abstract class GTN_MultiBlockBase<T extends GTN_MultiBlockBase<T>> extend
         return false;
     }
 
+    @Override
+    public boolean getDefaultHasMaintenanceChecks() {
+        // Disable GT's random maintenance damage as well as repairing on structure checks.
+        return !isNoMaintenanceIssue();
+    }
+
     public boolean isEnergyMultiBlock() {
         return true;
     }
