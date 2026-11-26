@@ -1,5 +1,4 @@
 dependencies {
-    testRuntimeOnly('it.unimi.dsi:fastutil:8.5.18')
     //Thaumcraft
     implementation('thaumcraft:Thaumcraft:1.7.10-4.2.3.5:dev') {transitive = false}
     implementation('com.github.GTNewHorizons:ThaumicBases:1.9.19:dev')
