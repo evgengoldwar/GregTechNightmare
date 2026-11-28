@@ -1,18 +1,26 @@
 package com.EvgenWarGold.GregTechNightmare.GregTech.Storage;
 
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.Method;
-import java.lang.reflect.Proxy;
 import java.math.BigInteger;
 import java.util.Map;
 import java.util.TreeMap;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.IIcon;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.World;
 
 import org.junit.jupiter.api.Test;
 
+import appeng.api.config.FuzzyMode;
+import appeng.api.storage.StorageChannel;
 import appeng.api.storage.data.IAEStack;
 import appeng.api.storage.data.IAEStackType;
+import appeng.api.storage.data.IAETagCompound;
+import appeng.api.storage.data.IItemList;
+import io.netty.buffer.ByteBuf;
+import it.unimi.dsi.fastutil.objects.ObjectLongPair;
 
 /** Runs without a Minecraft client. The ledger and NBT code are real; AE item registration is replaced by fixtures. */
 public final class MEStorageDataTest {
@@ -118,58 +126,324 @@ public final class MEStorageDataTest {
     }
 
     private static IAEStackType<?> type(int density) {
-        return (IAEStackType<?>) Proxy.newProxyInstance(
-            MEStorageDataTest.class.getClassLoader(),
-            new Class<?>[] { IAEStackType.class },
-            (proxy, method, args) -> {
-                if (method.getName()
-                    .equals("getAmountPerByte")) return density;
-                if (method.getName()
-                    .equals("loadStackFromNBT")) {
-                    String key = ((NBTTagCompound) args[0]).getString("fixtureKey");
-                    return key.startsWith("missing:") ? null : stack(key);
-                }
-                throw new UnsupportedOperationException(method.getName());
-            });
+        return new FixtureType(density);
     }
 
     private static IAEStack<?> stack(String key) {
-        return (IAEStack<?>) Proxy.newProxyInstance(
-            MEStorageDataTest.class.getClassLoader(),
-            new Class<?>[] { IAEStack.class },
-            new StackFixture(key));
+        return new FixtureStack(key);
     }
 
-    private static final class StackFixture implements InvocationHandler {
+    /**
+     * Plain classes instead of java.lang.reflect.Proxy: a proxy resolves every type in the interface signatures
+     * (fastutil, client classes, ...) which are not all present on the unit test classpath.
+     */
+    private static final class FixtureType implements IAEStackType<FixtureStack> {
+
+        private final int density;
+
+        private FixtureType(int density) {
+            this.density = density;
+        }
+
+        @Override
+        public int getAmountPerByte() {
+            return density;
+        }
+
+        @Override
+        public FixtureStack loadStackFromNBT(NBTTagCompound tag) {
+            String key = tag.getString("fixtureKey");
+            return key.startsWith("missing:") ? null : new FixtureStack(key);
+        }
+
+        @Override
+        public String getId() {
+            throw unsupported();
+        }
+
+        @Override
+        public String getDisplayName() {
+            throw unsupported();
+        }
+
+        @Override
+        public String getDisplayUnit() {
+            throw unsupported();
+        }
+
+        @Override
+        public FixtureStack loadStackFromByte(ByteBuf buffer) {
+            throw unsupported();
+        }
+
+        @Override
+        public IItemList<FixtureStack> createList() {
+            throw unsupported();
+        }
+
+        @Override
+        public int getAmountPerUnit() {
+            throw unsupported();
+        }
+
+        @Override
+        public boolean isContainerItemForType(ItemStack container) {
+            throw unsupported();
+        }
+
+        @Override
+        public FixtureStack getStackFromContainerItem(ItemStack container) {
+            throw unsupported();
+        }
+
+        @Override
+        public FixtureStack convertStackFromItem(ItemStack item) {
+            throw unsupported();
+        }
+
+        @Override
+        public long getContainerItemCapacity(ItemStack container, FixtureStack stack) {
+            throw unsupported();
+        }
+
+        @Override
+        public ObjectLongPair<ItemStack> drainStackFromContainer(ItemStack container, FixtureStack stack) {
+            throw unsupported();
+        }
+
+        @Override
+        public ItemStack clearFilledContainer(ItemStack container) {
+            throw unsupported();
+        }
+
+        @Override
+        public ObjectLongPair<ItemStack> fillContainer(ItemStack container, FixtureStack stack) {
+            throw unsupported();
+        }
+
+        @Override
+        public ResourceLocation getButtonTexture() {
+            throw unsupported();
+        }
+
+        @Override
+        public IIcon getButtonIcon() {
+            throw unsupported();
+        }
+
+        @Override
+        public FixtureStack getTestStack() {
+            throw unsupported();
+        }
+    }
+
+    private static final class FixtureStack implements IAEStack<FixtureStack> {
 
         private final String key;
         private long count = 1;
 
-        private StackFixture(String key) {
+        private FixtureStack(String key) {
             this.key = key;
         }
 
         @Override
-        public Object invoke(Object proxy, Method method, Object[] args) {
-            return switch (method.getName()) {
-                case "copy" -> stack(key).setStackSize(count);
-                case "setStackSize" -> {
-                    count = (Long) args[0];
-                    yield proxy;
-                }
-                case "getStackSize" -> count;
-                case "hashCode" -> key.hashCode();
-                case "equals" -> args[0] != null && Proxy.isProxyClass(args[0].getClass())
-                    && Proxy.getInvocationHandler(args[0]) instanceof StackFixture other
-                    && key.equals(other.key);
-                case "writeToNBT" -> {
-                    NBTTagCompound tag = (NBTTagCompound) args[0];
-                    tag.setString("fixtureKey", key);
-                    yield null;
-                }
-                case "toString" -> key;
-                default -> throw new UnsupportedOperationException(method.getName());
-            };
+        public FixtureStack copy() {
+            return new FixtureStack(key).setStackSize(count);
         }
+
+        @Override
+        public FixtureStack setStackSize(long size) {
+            count = size;
+            return this;
+        }
+
+        @Override
+        public long getStackSize() {
+            return count;
+        }
+
+        @Override
+        public int hashCode() {
+            return key.hashCode();
+        }
+
+        @Override
+        public boolean equals(Object other) {
+            return other instanceof FixtureStack stack && key.equals(stack.key);
+        }
+
+        @Override
+        public void writeToNBT(NBTTagCompound tag) {
+            tag.setString("fixtureKey", key);
+        }
+
+        @Override
+        public String toString() {
+            return key;
+        }
+
+        @Override
+        public void add(FixtureStack other) {
+            throw unsupported();
+        }
+
+        @Override
+        public long getCountRequestable() {
+            throw unsupported();
+        }
+
+        @Override
+        public FixtureStack setCountRequestable(long count) {
+            throw unsupported();
+        }
+
+        @Override
+        public boolean isCraftable() {
+            throw unsupported();
+        }
+
+        @Override
+        public FixtureStack setCraftable(boolean craftable) {
+            throw unsupported();
+        }
+
+        @Override
+        public FixtureStack reset() {
+            throw unsupported();
+        }
+
+        @Override
+        public boolean isMeaningful() {
+            throw unsupported();
+        }
+
+        @Override
+        public void incStackSize(long amount) {
+            throw unsupported();
+        }
+
+        @Override
+        public void decStackSize(long amount) {
+            throw unsupported();
+        }
+
+        @Override
+        public void incCountRequestable(long amount) {
+            throw unsupported();
+        }
+
+        @Override
+        public void decCountRequestable(long amount) {
+            throw unsupported();
+        }
+
+        @Override
+        public void writeToPacket(ByteBuf buffer) {
+            throw unsupported();
+        }
+
+        @Override
+        public boolean fuzzyComparison(Object other, FuzzyMode mode) {
+            throw unsupported();
+        }
+
+        @Override
+        public FixtureStack empty() {
+            throw unsupported();
+        }
+
+        @Override
+        public IAETagCompound getTagCompound() {
+            throw unsupported();
+        }
+
+        @Override
+        public boolean isItem() {
+            throw unsupported();
+        }
+
+        @Override
+        public boolean isFluid() {
+            throw unsupported();
+        }
+
+        @Override
+        public StorageChannel getChannel() {
+            throw unsupported();
+        }
+
+        @Override
+        public String getLocalizedName() {
+            throw unsupported();
+        }
+
+        @Override
+        public boolean isSameType(FixtureStack other) {
+            throw unsupported();
+        }
+
+        @Override
+        public boolean isSameType(Object other) {
+            throw unsupported();
+        }
+
+        @Override
+        public String getUnlocalizedName() {
+            throw unsupported();
+        }
+
+        @Override
+        public String getDisplayName() {
+            throw unsupported();
+        }
+
+        @Override
+        public String getModId() {
+            throw unsupported();
+        }
+
+        @Override
+        public void setTagCompound(NBTTagCompound tag) {
+            throw unsupported();
+        }
+
+        @Override
+        public boolean hasTagCompound() {
+            throw unsupported();
+        }
+
+        @Override
+        public ItemStack getItemStackForNEI() {
+            throw unsupported();
+        }
+
+        @Override
+        public void drawInGui(Minecraft mc, int x, int y) {
+            throw unsupported();
+        }
+
+        @Override
+        public void drawOverlayInGui(Minecraft mc, int x, int y, boolean a, boolean b, boolean c, boolean d) {
+            throw unsupported();
+        }
+
+        @Override
+        public void drawOnBlockFace(World world) {
+            throw unsupported();
+        }
+
+        @Override
+        public int getAmountPerUnit() {
+            throw unsupported();
+        }
+
+        @Override
+        public IAEStackType<FixtureStack> getStackType() {
+            throw unsupported();
+        }
+    }
+
+    private static UnsupportedOperationException unsupported() {
+        return new UnsupportedOperationException("not used by MEStorageData");
     }
 }
