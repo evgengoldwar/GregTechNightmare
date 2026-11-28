@@ -5,13 +5,47 @@ item.GTN_MetaItem01.0.name=§cТестовый предмет
 item.GTN_MetaItem01.1.name=Улучшенная глина
 item.GTN_MetaItem01.2.name=Схема метеоритного бурильщика I уровня
 item.GTN_MetaItem01.3.name=Схема метеоритного бурильщика II уровня
+item.GTN_MetaItem01.4.name=Корпус ME-ячейки маны
+
+item.GTN_MetaItem01.5.name=Бесконечный компонент хранения
 
 #Blocks
+tile.GTN_MetaBlockCasing01.4.name=Ядро МЭ-хранилища: 1 МиБ
+tile.GTN_MetaBlockCasing01.5.name=Ядро МЭ-хранилища: 64 МиБ
+tile.GTN_MetaBlockCasing01.6.name=Ядро МЭ-хранилища: 4 ГиБ
+tile.GTN_MetaBlockCasing01.7.name=Ядро МЭ-хранилища: 256 ГиБ
 tile.GTN_MetaBlockCasing01.0.name=§cТестовый корпус
 tile.GTN_MetaBlockCasing01.1.name=Корпус коксовой печи
 tile.GTN_MetaBlockCasing01.2.name=Древесный корпус
 tile.GTN_MetaBlockCasing01.3.name=Корпус души
 tile.GTN_MatrixCasing.0.name=Рунический корпус матрицы
+tile.GTN_MatrixCasing.1.name=Корпус алхимического конструкта
+tile.GTN_MatrixCasing.2.name=Корпус магического сборщика
+
+#ME Storage
+GTN.MEStorage.connected=Хранилище подключено к МЭ
+GTN.MEStorage.disconnected=МЭ-доступ отключён или хранилище обслуживает другой люк
+GTN.MEStorage.no_owner=Для личного хранилища требуется владелец контроллера
+multiblock.MEStorage=МЭ-хранилище
+multiblock.MEStorage.machine_type=МЭ-хранилище
+multiblock.MEStorage.tooltip.00=Хранит предметы и жидкости без лимита типов. Питание от МЭ-сети: 32 AE/т
+multiblock.MEStorage.tooltip.01=Структура 3x3, длина 3-10; 1-8 ядер. Можно смешивать уровни ядер
+multiblock.MEStorage.tooltip.02=Режим игрока открывает общее хранилище владельца; режим машины — отдельное
+multiblock.MEStorage.tooltip.03=Режим меняется кнопкой в интерфейсе или отвёрткой. Содержимое остаётся в своём хранилище
+multiblock.MEStorage.tooltip.04=Бесконечность: более 1 000 000 000 000 байт и 64 бесконечных компонента в слоте контроллера
+multiblock.MEStorage.tooltip.05=Разборка и выгрузка отключают доступ без удаления запасов. Из переполненного хранилища можно извлекать
+multiblock.MEStorage.tooltip.06=Нужен один МЭ-люк доступа к данным. Размер стака голограммы выбирает длину
+GTN.MEStorage.mode=Хранилище: %s
+GTN.MEStorage.player=Игрок
+GTN.MEStorage.machine=Машина
+GTN.MEStorage.capacity=Байт: %s / %s
+GTN.MEStorage.types=Типов: %s предметов, %s жидкостей
+GTN.MEStorage.formed=Структура собрана
+GTN.MEStorage.offline=Структура не собрана или отключена
+GTN.MEStorage.switch=Переключить хранилище игрока / машины (только владелец)
+GTN.MEStorage.priority=Приоритет хранилища: %s
+GTN.MEStorage.hatch.0=Подключает МЭ-хранилище к МЭ-сети. Требует канал и 32 AE/т
+GTN.MEStorage.hatch.1=Отвёртка: приоритет +100; с Shift: -100. Одно подключение хранилища на сеть
 
 #MultiBlock Waila Info
 multiblock.waila.max_parallel=§aМакс. параллелей: §6%s
@@ -31,6 +65,13 @@ gtn.recipe.ImprovedSliceNSpliceRecipes= Улучшенный отрубател�
 gtn.recipe.LargeBioLabRecipes=Большая биолаборатория
 gtn.recipe.IndustrialCrucibleRecipes=Промышленный тигель
 gtn.recipe.AutomatedInfusionRecipes=Автоматическая руническая матрица
+gtn.recipe.ManaInfusionRecipes=Промышленный бассейн маны
+gtn.recipe.RuneAltarRecipes=Промышленный рунический алтарь
+gtn.recipe.TerraPlateRecipes=Промышленная плита земной агломерации
+gtn.recipe.PureDaisyRecipes=Промышленная чистая маргаритка
+gtn.recipe.PetalApothecaryRecipes=Промышленная лепестковая аптечка
+gtn.recipe.ElvenTradeRecipes=Эльфийские врата
+gtn.recipe.GreenhouseRecipes=Ботаническая оранжерея
 
 #RecipeUtils
 gtn.recipe.utils.all_logs=Любые брёвна
@@ -39,12 +80,18 @@ gtn.recipe.utils.multiblock_tier.2=Корпус: стабильный титан
 gtn.recipe.utils.multiblock_tier.3=Корпус: усиленный вольфрамстальной
 gtn.recipe.utils.generating_eu=Генерация: %s EU/т
 gtn.recipe.utils.temperature_increase=Повышение температуры: %s
+gtn.recipe.utils.mana_cost=Мана: %s за крафт
+gtn.recipe.utils.mana_output=Выход маны: %s
+gtn.recipe.utils.flower_lifetime=Жизнь цветка: %s с
 
 #SimpleCheckRecipeResult
 GT5U.gui.text.recipe_result.node_enough=Узел пуст
 GT5U.gui.text.recipe_result.sapling_enough=Саженцы закончились
 GT5U.gui.text.recipe_result.research_not_completed=§cНедостаточно исследований
 GT5U.gui.text.recipe_result.not_enough_aspects=§cНедостаточно аспектов
+GT5U.gui.text.recipe_result.not_enough_mana=§cНедостаточно маны
+GT5U.gui.text.shutdown_reason.not_enough_mana=§cНедостаточно маны
+GT5U.gui.text.recipe_result.mana_output_full=§cНет места для маны в выходных люках
 GT5U.gui.text.recipe_result.meteor_mining=§dСейчас идёт добыча!
 GT5U.gui.text.recipe_result.meteor_waiting=§dОжидание метеорита...
 GT5U.gui.text.recipe_result.meteor_reset=§dСброс завершён! 
@@ -124,7 +171,7 @@ multiblock.NodeEnergizer.tooltip.05=Шина HV включает модифик�
 #LargeArcaneAssembler
 multiblock.LargeArcaneAssembler=Большой магический сборщик
 multiblock.LargeArcaneAssembler.machine_type=Магический сборщик
-multiblock.LargeArcaneAssembler.tooltip.00=Тир энергетического люка ограничен §fтиром стекла
+multiblock.LargeArcaneAssembler.tooltip.00=§5После сборки корпуса магического сборщика превращаются в магический сборщик
 multiblock.LargeArcaneAssembler.tooltip.01=Требует §aвозбуждённый узел§7 в структуре
 multiblock.LargeArcaneAssembler.tooltip.02=Для крафта требуется §aисследование§7
 multiblock.LargeArcaneAssembler.tooltip.03=Скорость всегда 1 секунда
@@ -281,8 +328,9 @@ multiblock.ZeroPowerWireMill.tooltip.01=§aРазрешён скип тиров
 multiblock.MagicEBF=Магическая ЭДП
 multiblock.MagicEBF.machine_type=Доменная печь
 multiblock.MagicEBF.tooltip.00=Улучшенная магическая версия доменной печи
-multiblock.MagicEBF.tooltip.01=Потребляет §bману§7 со скоростью §c1 §aMana Spreader
+multiblock.MagicEBF.tooltip.01=Потребляет §b210 маны в секунду§7 во время работы (§c1 §aMana Spreader§7): §b210 × время рецепта в секундах§7 на крафт
 multiblock.MagicEBF.tooltip.02=§aНе создаёт загрязнения
+multiblock.MagicEBF.tooltip.03=§7Мана: §aMana Hatch§7 или §aME-люк магического автокрафта§7 (из шаблона или ME-сети)
 
 #MagicGenerator
 multiblock.MagicGenerator=Магический генератор
@@ -458,6 +506,11 @@ GTN.Hatch.ManaHatch.tooltip.00=Хранит ману из Botania
 GTN.Hatch.ManaHatch.tooltip.01=§7Вместимость:§c 1§7 бассейн маны
 GTN.Hatch.ManaHatch.tooltip.02=§7Принимает ману от: §aраспространителей маны§7
 GTN.Hatch.ManaHatch.tooltip.03=§7Используйте §aПосох леса§7, чтобы посмотреть количество маны
+GTN.Hatch.ManaHatch.tooltip.04=§7Отвёртка: §aрежим вывода§7, раз в секунду отдаёт ману в соседние бассейны Ботании
+GTN.Hatch.ManaHatch.mode.output=Мана-люк: режим вывода, мана уходит в соседние бассейны Ботании
+GTN.Hatch.ManaHatch.mode.input=Мана-люк: режим ввода
+GTN.Hatch.ManaHatch.waila.output=§aРежим вывода: §7в соседние бассейны
+GTN.Hatch.ManaHatch.waila.mana=Мана: §b%s§r / %s
 GTN.Hatch.AspectHatch.tooltip.00=Хранит эссенцию из Thaumcraft
 GTN.Hatch.AspectHatch.tooltip.01=§7Вместимость: §a256 §7единиц любого аспекта
 GTN.Hatch.AspectHatch.tooltip.02=§7Принимает эссенцию от: §aэссенциальных труб§7
@@ -473,10 +526,14 @@ GTN.Hatch.WildcardPatternBuffer.tooltip.04=Размер стака токена 
 GTN.Hatch.WildcardPatternBuffer.tooltip.05=Требует канал AE.
 GTN.Wildcard.patternOptimization.allowed=Оптимизация шаблонов:\n§7Разрешена
 GTN.Wildcard.patternOptimization.disabled=Оптимизация шаблонов:\n§7Отключена
-GTN.Hatch.ThaumicCraftingInput.tooltip.00=Эссенция из шаблона закидывается AE2 в буфер хатча
-GTN.Hatch.ThaumicCraftingInput.tooltip.01=Недостающая эссенция берётся из подключённой ME-сети
-GTN.Hatch.ThaumicCraftingInput.waila.essentia=Эссенция в буфере:
-GTN.Hatch.ThaumicCraftingInput.waila.empty=Буфер эссенции пуст
+GTN.Hatch.MagicCraftingInput.tooltip.00=Эссенция и мана из шаблона закидываются AE2 в буфер хатча
+GTN.Hatch.MagicCraftingInput.tooltip.01=Недостающие эссенция и мана берутся из подключённой ME-сети
+GTN.Hatch.MagicCraftingInput.waila.essentia=Эссенция в буфере:
+GTN.Hatch.MagicCraftingInput.waila.empty=Буфер пуст
+GTN.Hatch.MagicCraftingInput.waila.mana=Мана в буфере: %s
+GTN.Hatch.MeManaOutputHatch.tooltip.00=§7Отправляет ману, сделанную машиной, в ME-сеть
+GTN.Hatch.MeManaOutputHatch.tooltip.01=§7Подключите ME-кабель к: §aпередней стороне§7. Буфер: §b%s§7 маны, пока сеть заполнена
+GTN.Hatch.MeManaOutputHatch.waila.buffer=Мана в буфере: §b%s
 
 #Others
 GTN.TooltipBuilder.basic_info=Основная информация:
@@ -486,6 +543,7 @@ GTN.TooltipBuilder.DynamoOrBufferedHatch=Энерговывод | Буфериз
 GTN.TooltipBuilder.ManaHatch=Люк маны
 GTN.TooltipBuilder.AspectHatch=Люк аспектов
 GTN.TooltipBuilder.MeAspectHatch=ME-люк аспектов
+GTN.TooltipBuilder.MeManaOutputHatch=ME-люк вывода маны
 GTN.TooltipBuilder.HatchRequirement= - минимум %s шт. на любом блоке, отмеченном точкой подсказки %s
 GTN.StructureLib.text.missing_block=§cОтсутствует блок: %s
 GTN.StructureLib.text.invalid_placement=§cНеверное расположение блока
@@ -612,18 +670,95 @@ multiblock.LargeBioLab.recipe_info.fluid_discount=снижает расход ж
 multiblock.IndustrialCrucible=Промышленный тигель
 multiblock.IndustrialCrucible.machine_type=Алхимия
 multiblock.IndustrialCrucible.tooltip.00=Выполняет рецепты тигля с проверкой исследований владельца.
-multiblock.IndustrialCrucible.tooltip.01=§dЭссенция:§7 из шаблонов AE2 в ME-люке тауматургического автокрафта
+multiblock.IndustrialCrucible.tooltip.01=§dЭссенция:§7 из шаблонов AE2 в ME-люке магического автокрафта
 multiblock.IndustrialCrucible.tooltip.02=§bПараллели:§7 x2 за каждый тир энергии выше HV, ограничены доступной эссенцией
 multiblock.IndustrialCrucible.tooltip.03=§eРазгон:§7 обычный, на энергию, оставшуюся после параллелей
+multiblock.IndustrialCrucible.tooltip.04=§5После сборки корпуса алхимического конструкта превращаются в алхимический конструкт
 
 #AutomatedInfusionMatrix
 multiblock.AutomatedInfusionMatrix=Автоматическая инфузионная матрица
 multiblock.AutomatedInfusionMatrix.machine_type=Инфузия
 multiblock.AutomatedInfusionMatrix.tooltip.00=Потребляет ингредиенты инфузии и эссенцию с проверкой исследований владельца.
-multiblock.AutomatedInfusionMatrix.tooltip.01=§dЭссенция:§7 из шаблонов AE2 в ME-люке тауматургического автокрафта
+multiblock.AutomatedInfusionMatrix.tooltip.01=§dЭссенция:§7 из шаблонов AE2 в ME-люке магического автокрафта
 multiblock.AutomatedInfusionMatrix.tooltip.02=§bПараллели:§7 x2 за каждый тир энергии выше IV, ограничены доступной эссенцией
 multiblock.AutomatedInfusionMatrix.tooltip.03=§eРазгон:§7 обычный, на энергию, оставшуюся после параллелей
 multiblock.AutomatedInfusionMatrix.tooltip.04=§5После сборки рунические корпуса превращаются в рунную матрицу
+
+#IndustrialManaPool
+multiblock.IndustrialManaPool=Промышленный бассейн маны
+multiblock.IndustrialManaPool.machine_type=Наполнение маной
+multiblock.IndustrialManaPool.tooltip.00=Выполняет рецепты бассейна маны. Для алхимии и колдовства нужен катализатор во входной шине (не расходуется)
+multiblock.IndustrialManaPool.tooltip.01=§bМана:§7 фиксированная за крафт (см. NEI), из §aмана-люка§7 или §aME-люка магического автокрафта§7 (из шаблона или ME-сети)
+multiblock.IndustrialManaPool.tooltip.02=§bПараллели:§7 x2 за каждый тир энергии выше MV, ограничены доступной маной
+multiblock.IndustrialManaPool.tooltip.03=§eРазгон:§7 обычный, на энергию, оставшуюся после параллелей
+
+#IndustrialRunicAltar
+multiblock.IndustrialRunicAltar=Промышленный рунический алтарь
+multiblock.IndustrialRunicAltar.machine_type=Рунический алтарь
+multiblock.IndustrialRunicAltar.tooltip.00=Выполняет рецепты рунического алтаря, живой камень входит в рецепт
+multiblock.IndustrialRunicAltar.tooltip.01=§bМана:§7 фиксированная за крафт (см. NEI), из §aмана-люка§7 или §aME-люка магического автокрафта§7 (из шаблона или ME-сети)
+multiblock.IndustrialRunicAltar.tooltip.02=§bПараллели:§7 x2 за каждый тир энергии выше HV, ограничены доступной маной
+multiblock.IndustrialRunicAltar.tooltip.03=§eРазгон:§7 обычный, на энергию, оставшуюся после параллелей
+
+#IndustrialTerraPlate
+multiblock.IndustrialTerraPlate=Промышленная плита земной агломерации
+multiblock.IndustrialTerraPlate.machine_type=Земная агломерация
+multiblock.IndustrialTerraPlate.tooltip.00=Сплавляет манасталь, жемчуг маны и алмаз маны в терасталь
+multiblock.IndustrialTerraPlate.tooltip.01=§bМана:§7 фиксированная за крафт (см. NEI), из §aмана-люка§7 или §aME-люка магического автокрафта§7 (из шаблона или ME-сети)
+multiblock.IndustrialTerraPlate.tooltip.02=§bПараллели:§7 x2 за каждый тир энергии выше EV, ограничены доступной маной
+multiblock.IndustrialTerraPlate.tooltip.03=§eРазгон:§7 обычный, на энергию, оставшуюся после параллелей
+
+#IndustrialPureDaisy
+multiblock.IndustrialPureDaisy=Промышленная чистая маргаритка
+multiblock.IndustrialPureDaisy.machine_type=Чистая маргаритка
+multiblock.IndustrialPureDaisy.tooltip.00=Очищает блоки как чистая маргаритка: камень в живой камень, дерево в живое дерево и другое
+multiblock.IndustrialPureDaisy.tooltip.01=§bПараллели:§7 x2 за каждый тир энергии выше LV
+multiblock.IndustrialPureDaisy.tooltip.02=§eРазгон:§7 обычный, на энергию, оставшуюся после параллелей
+
+#IndustrialPetalApothecary
+multiblock.IndustrialPetalApothecary=Промышленная лепестковая аптечка
+multiblock.IndustrialPetalApothecary.machine_type=Лепестковая аптечка
+multiblock.IndustrialPetalApothecary.tooltip.00=Выращивает цветы по рецептам аптечки, тратит §91000 л воды§7 и семена за крафт
+multiblock.IndustrialPetalApothecary.tooltip.01=§bПараллели:§7 x2 за каждый тир энергии выше LV
+multiblock.IndustrialPetalApothecary.tooltip.02=§eРазгон:§7 обычный, на энергию, оставшуюся после параллелей
+
+#ElvenGateway
+multiblock.ElvenGateway=Эльфийские врата
+multiblock.ElvenGateway.machine_type=Торговля с эльфами
+multiblock.ElvenGateway.tooltip.00=Обменивает предметы с Альвхеймом как портал в Альвхейм
+multiblock.ElvenGateway.tooltip.01=§bМана:§7 §b150 000§7 на открытие портала один раз, затем §b80 в секунду§7 пока он открыт, даже в простое
+multiblock.ElvenGateway.tooltip.02=§7Портал закрывается, если кончилась мана или машина выключена, и его нужно открывать снова
+multiblock.ElvenGateway.tooltip.03=§7Мана: §aмана-люк§7 или §aME-люк магического автокрафта§7 (из шаблона или ME-сети)
+multiblock.ElvenGateway.tooltip.04=§bПараллели:§7 x2 за каждый тир энергии выше EV
+multiblock.ElvenGateway.tooltip.05=§eРазгон:§7 обычный, на энергию, оставшуюся после параллелей
+multiblock.ElvenGateway.recipe_info.open_cost=Открытие портала: %s маны
+multiblock.ElvenGateway.recipe_info.drain=Пока открыт: %s маны в секунду
+multiblock.ElvenGateway.waila.open=§aПортал: §bоткрыт
+multiblock.ElvenGateway.waila.closed=§aПортал: §cзакрыт
+multiblock.ElvenGateway.waila.drain=§aРасход маны: §b%s §aв секунду
+multiblock.ElvenGateway.waila.open_cost=§aМана на открытие: §b%s
+multiblock.ElvenGateway.waila.available=§aДоступно маны: §b%s
+
+#BotanicalGreenhouse
+multiblock.BotanicalGreenhouse=Ботаническая оранжерея
+multiblock.BotanicalGreenhouse.machine_type=Генератор маны
+multiblock.BotanicalGreenhouse.tooltip.00=Генерирующие цветы во входной шине тратят своё топливо как в Ботании и дают ману
+multiblock.BotanicalGreenhouse.tooltip.01=§bМана:§7 в §aME-люки вывода маны§7 (ME-сеть) или §aмана-люки
+multiblock.BotanicalGreenhouse.tooltip.02=§bПараллели:§7 по одной на цветок, до §b16§7 цветков на MV, x2 за каждый тир энергии выше MV
+multiblock.BotanicalGreenhouse.tooltip.03=§7Цветы не тратятся, пассивные цветы (Гидроангеи) увядают после своего срока работы из Ботании
+multiblock.BotanicalGreenhouse.tooltip.04=§eРазгон:§7 нет, топливо горит столько же, сколько в Ботании
+multiblock.BotanicalGreenhouse.waila.mana_rate=§aМана: §b%s §aв секунду
+
+#ME Mana
+gtn.mana=Мана
+item.gtn.ManaCell.1k.name=1k ME-ячейка маны
+item.gtn.ManaCell.4k.name=4k ME-ячейка маны
+item.gtn.ManaCell.16k.name=16k ME-ячейка маны
+item.gtn.ManaCell.64k.name=64k ME-ячейка маны
+item.gtn.ManaCell.256k.name=256k ME-ячейка маны
+GTN.ManaCell.tooltip.stored=Мана: %s / %s
+GTN.ManaDisplay.tooltip.amount=%s маны
+tile.GTN_FluxManaPool.name=Флюиксовый бассейн маны
 
 # GT machine names - standard localization keys
 gt.blockmachines.sensor_hatch.name=Сенсорный люк
@@ -631,7 +766,8 @@ gt.blockmachines.mana_hatch.name=Люк маны
 gt.blockmachines.aspect_hatch.name=Люк аспектов
 gt.blockmachines.me_aspect_hatch.name=ME-люк аспектов
 gt.blockmachines.me_wildcard_pattern_buffer.name=ME-буфер шаблонов с подстановкой
-gt.blockmachines.me_thaumic_crafting_input_hatch.name=ME-люк тауматургического автокрафта
+gt.blockmachines.me_magic_crafting_input_hatch.name=ME-люк магического автокрафта
+gt.blockmachines.me_mana_output_hatch.name=ME-люк вывода маны
 
 # Welcome message
 GTN.Welcome.header=GregTechNightmare от %s

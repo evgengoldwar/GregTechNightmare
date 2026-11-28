@@ -5,13 +5,47 @@ item.GTN_MetaItem01.0.name=§cTest Item
 item.GTN_MetaItem01.1.name=Advanced Clay
 item.GTN_MetaItem01.2.name=Meteor Miner Schematic Tier I
 item.GTN_MetaItem01.3.name=Meteor Miner Schematic Tier II
+item.GTN_MetaItem01.4.name=Mana ME Storage Housing
+
+item.GTN_MetaItem01.5.name=Infinite Storage Component
 
 #Blocks
+tile.GTN_MetaBlockCasing01.4.name=ME Storage Core: 1 MiB
+tile.GTN_MetaBlockCasing01.5.name=ME Storage Core: 64 MiB
+tile.GTN_MetaBlockCasing01.6.name=ME Storage Core: 4 GiB
+tile.GTN_MetaBlockCasing01.7.name=ME Storage Core: 256 GiB
 tile.GTN_MetaBlockCasing01.0.name=§cTest Casing
 tile.GTN_MetaBlockCasing01.1.name=Coke Oven Casing
 tile.GTN_MetaBlockCasing01.2.name=Arboreal Casing
 tile.GTN_MetaBlockCasing01.3.name=Soul Casing
 tile.GTN_MatrixCasing.0.name=Runic Matrix Casing
+tile.GTN_MatrixCasing.1.name=Alchemy Construct Casing
+tile.GTN_MatrixCasing.2.name=Arcane Assembler Casing
+
+#ME Storage
+GTN.MEStorage.connected=ME storage connected
+GTN.MEStorage.disconnected=ME access inactive or another hatch serves this storage
+GTN.MEStorage.no_owner=Player storage requires a controller owner
+multiblock.MEStorage=ME Storage
+multiblock.MEStorage.machine_type=ME Storage
+multiblock.MEStorage.tooltip.00=Stores items and fluids without a type limit. Powered by the ME network (32 AE/t)
+multiblock.MEStorage.tooltip.01=3x3 structure, length 3-10; 1-8 storage cores. Mix any core tiers
+multiblock.MEStorage.tooltip.02=Player mode shares the owner's storage; Machine mode uses a separate storage identity
+multiblock.MEStorage.tooltip.03=Switch mode with the GUI button or screwdriver. Existing contents stay in their storage
+multiblock.MEStorage.tooltip.04=Infinite mode: over 1,000,000,000,000 bytes and 64 Infinite Storage Components in the controller slot
+multiblock.MEStorage.tooltip.05=Breaking or unloading disables access without deleting contents. Overfilled storage allows extraction
+multiblock.MEStorage.tooltip.06=Requires one ME Data Access Hatch. Use the hologram stack size to select length
+GTN.MEStorage.mode=Storage: %s
+GTN.MEStorage.player=Player
+GTN.MEStorage.machine=Machine
+GTN.MEStorage.capacity=Bytes: %s / %s
+GTN.MEStorage.types=Types: %s items, %s fluids
+GTN.MEStorage.formed=Structure formed
+GTN.MEStorage.offline=Structure incomplete or disabled
+GTN.MEStorage.switch=Switch Player / Machine storage (owner only)
+GTN.MEStorage.priority=Storage priority: %s
+GTN.MEStorage.hatch.0=Connects ME Storage to an ME network. Requires a channel and 32 AE/t
+GTN.MEStorage.hatch.1=Screwdriver: priority +100; sneaking: -100. One connection per storage per network
 
 #MultiBlock Waila Info
 multiblock.waila.max_parallel=§aMax Parallel: §6%s
@@ -31,6 +65,13 @@ gtn.recipe.ImprovedSliceNSpliceRecipes= Improved Slice'N'Splice
 gtn.recipe.LargeBioLabRecipes=Large Bio Lab
 gtn.recipe.IndustrialCrucibleRecipes=Industrial Crucible
 gtn.recipe.AutomatedInfusionRecipes=Automated Infusion Matrix
+gtn.recipe.ManaInfusionRecipes=Industrial Mana Pool
+gtn.recipe.RuneAltarRecipes=Industrial Runic Altar
+gtn.recipe.TerraPlateRecipes=Industrial Terrestrial Agglomeration Plate
+gtn.recipe.PureDaisyRecipes=Industrial Pure Daisy
+gtn.recipe.PetalApothecaryRecipes=Industrial Petal Apothecary
+gtn.recipe.ElvenTradeRecipes=Elven Gateway
+gtn.recipe.GreenhouseRecipes=Botanical Greenhouse
 
 #RecipeUtils
 gtn.recipe.utils.all_logs=All Logs
@@ -39,12 +80,18 @@ gtn.recipe.utils.multiblock_tier.2=Casing: Stable Titanium
 gtn.recipe.utils.multiblock_tier.3=Casing: Robust Tungstensteel
 gtn.recipe.utils.generating_eu=Generating: %s EU/t
 gtn.recipe.utils.temperature_increase=Temperature increase: %s
+gtn.recipe.utils.mana_cost=Mana: %s per craft
+gtn.recipe.utils.mana_output=Mana output: %s
+gtn.recipe.utils.flower_lifetime=Flower lifetime: %s s
 
 #SimpleCheckRecipeResult
 GT5U.gui.text.recipe_result.node_enough=Node is empty
 GT5U.gui.text.recipe_result.sapling_enough=Sapling is empty
 GT5U.gui.text.recipe_result.research_not_completed=§cNot enough Research
 GT5U.gui.text.recipe_result.not_enough_aspects=§cNot enough Aspects
+GT5U.gui.text.recipe_result.not_enough_mana=§cNot enough Mana
+GT5U.gui.text.shutdown_reason.not_enough_mana=§cNot enough Mana
+GT5U.gui.text.recipe_result.mana_output_full=§cNo space for the mana in the output hatches
 GT5U.gui.text.recipe_result.meteor_mining=§dCurrently Mining!
 GT5U.gui.text.recipe_result.meteor_waiting=§dWaiting for a Meteor...
 GT5U.gui.text.recipe_result.meteor_reset=§dReset completed! 
@@ -124,7 +171,7 @@ multiblock.NodeEnergizer.tooltip.05=HV bus enables aspect modifiers (Item stack 
 #LargeArcaneAssembler
 multiblock.LargeArcaneAssembler=Large Arcane Assembler
 multiblock.LargeArcaneAssembler.machine_type=Arcane Assembler
-multiblock.LargeArcaneAssembler.tooltip.00=Energy hatch tier limited by §fGlass tier
+multiblock.LargeArcaneAssembler.tooltip.00=§5Once formed, the Arcane Assembler Casings turn into the arcane assembler
 multiblock.LargeArcaneAssembler.tooltip.01=Requires a §aEnergized Node§7  in a structure
 multiblock.LargeArcaneAssembler.tooltip.02=Requires a §aResearch§7 for craft
 multiblock.LargeArcaneAssembler.tooltip.03=Speed is always 1 sec
@@ -281,8 +328,9 @@ multiblock.ZeroPowerWireMill.tooltip.01=§aTier skipping allowed
 multiblock.MagicEBF=Magic EBF
 multiblock.MagicEBF.machine_type=EBF
 multiblock.MagicEBF.tooltip.00=An enhanced magical version of the EBF
-multiblock.MagicEBF.tooltip.01=Consumes §bmana §7at the rate of §c1 §aMana Spreaders
+multiblock.MagicEBF.tooltip.01=Consumes §b210 mana per second§7 while working (§c1 §aMana Spreader§7): §b210 × recipe time in seconds§7 per craft
 multiblock.MagicEBF.tooltip.02=§aDoes not generate pollution
+multiblock.MagicEBF.tooltip.03=§7Mana: §aMana Hatch§7 or §aME Magic Crafting Input Hatch§7 (pattern or ME network)
 
 #MagicGenerator
 multiblock.MagicGenerator=Magic Generator
@@ -458,6 +506,11 @@ GTN.Hatch.ManaHatch.tooltip.00=Stores Mana from Botania
 GTN.Hatch.ManaHatch.tooltip.01=§7Capacity:§c 1§7 Mana Pool
 GTN.Hatch.ManaHatch.tooltip.02=§7Accepts Mana From: §aMana Spreaders§7
 GTN.Hatch.ManaHatch.tooltip.03=§7Use §aWand of the Forest§7 to show mana
+GTN.Hatch.ManaHatch.tooltip.04=§7Screwdriver: §aoutput mode§7, sends its mana into Botania pools next to it every second
+GTN.Hatch.ManaHatch.mode.output=Mana Hatch: output mode, mana goes into the Botania pools next to it
+GTN.Hatch.ManaHatch.mode.input=Mana Hatch: input mode
+GTN.Hatch.ManaHatch.waila.output=§aOutput mode: §7into pools next to it
+GTN.Hatch.ManaHatch.waila.mana=Mana: §b%s§r / %s
 GTN.Hatch.AspectHatch.tooltip.00=Stores Essentia from Thaumcraft
 GTN.Hatch.AspectHatch.tooltip.01=§7Capacity: §a256 §7of any aspect
 GTN.Hatch.AspectHatch.tooltip.02=§7Accepts Essentia From: §aEssentia Tubes§7
@@ -473,10 +526,14 @@ GTN.Hatch.WildcardPatternBuffer.tooltip.04=Wildcard token stack size becomes the
 GTN.Hatch.WildcardPatternBuffer.tooltip.05=Requires an AE channel.
 GTN.Wildcard.patternOptimization.allowed=Pattern Optimization:\n§7Allowed
 GTN.Wildcard.patternOptimization.disabled=Pattern Optimization:\n§7Disabled
-GTN.Hatch.ThaumicCraftingInput.tooltip.00=Essentia written in a pattern is pushed by AE2 into the hatch buffer
-GTN.Hatch.ThaumicCraftingInput.tooltip.01=Missing essentia is taken from the connected ME network
-GTN.Hatch.ThaumicCraftingInput.waila.essentia=Essentia in buffer:
-GTN.Hatch.ThaumicCraftingInput.waila.empty=Essentia buffer is empty
+GTN.Hatch.MagicCraftingInput.tooltip.00=Essentia and mana written in a pattern are pushed by AE2 into the hatch buffer
+GTN.Hatch.MagicCraftingInput.tooltip.01=Missing essentia and mana are taken from the connected ME network
+GTN.Hatch.MagicCraftingInput.waila.essentia=Essentia in buffer:
+GTN.Hatch.MagicCraftingInput.waila.empty=Buffer is empty
+GTN.Hatch.MagicCraftingInput.waila.mana=Mana in buffer: %s
+GTN.Hatch.MeManaOutputHatch.tooltip.00=§7Sends the mana made by the machine into the ME network
+GTN.Hatch.MeManaOutputHatch.tooltip.01=§7Connect ME cable to: §afront face§7. Buffer: §b%s§7 mana while the network is full
+GTN.Hatch.MeManaOutputHatch.waila.buffer=Mana in buffer: §b%s
 
 #Others
 GTN.TooltipBuilder.basic_info=Basic Info:
@@ -486,6 +543,7 @@ GTN.TooltipBuilder.DynamoOrBufferedHatch=Dynamo | Buffered Hatch
 GTN.TooltipBuilder.ManaHatch=Mana Hatch
 GTN.TooltipBuilder.AspectHatch=Aspect Hatch
 GTN.TooltipBuilder.MeAspectHatch=ME Aspect Hatch
+GTN.TooltipBuilder.MeManaOutputHatch=ME Mana Output Hatch
 GTN.TooltipBuilder.HatchRequirement= - at least %s in any hint dot %s block
 GTN.StructureLib.text.missing_block=§cMissing block: %s
 GTN.StructureLib.text.invalid_placement=§cInvalid block placement
@@ -612,18 +670,95 @@ multiblock.LargeBioLab.recipe_info.fluid_discount=10% fluid discount (max 80%)
 multiblock.IndustrialCrucible=Industrial Crucible
 multiblock.IndustrialCrucible.machine_type=Alchemy
 multiblock.IndustrialCrucible.tooltip.00=Processes crucible recipes, respecting the owner research.
-multiblock.IndustrialCrucible.tooltip.01=§dEssentia:§7 from AE2 patterns in the ME Thaumic Crafting Input Hatch
+multiblock.IndustrialCrucible.tooltip.01=§dEssentia:§7 from AE2 patterns in the ME Magic Crafting Input Hatch
 multiblock.IndustrialCrucible.tooltip.02=§bParallel:§7 x2 for every energy tier above HV, limited by available essentia
 multiblock.IndustrialCrucible.tooltip.03=§eOverclock:§7 normal, uses the energy left after parallels
+multiblock.IndustrialCrucible.tooltip.04=§5Once formed, the Alchemy Construct Casings turn into the alchemy construct
 
 #AutomatedInfusionMatrix
 multiblock.AutomatedInfusionMatrix=Automated Infusion Matrix
 multiblock.AutomatedInfusionMatrix.machine_type=Infusion
 multiblock.AutomatedInfusionMatrix.tooltip.00=Consumes infusion ingredients and essentia, respecting the owner research.
-multiblock.AutomatedInfusionMatrix.tooltip.01=§dEssentia:§7 from AE2 patterns in the ME Thaumic Crafting Input Hatch
+multiblock.AutomatedInfusionMatrix.tooltip.01=§dEssentia:§7 from AE2 patterns in the ME Magic Crafting Input Hatch
 multiblock.AutomatedInfusionMatrix.tooltip.02=§bParallel:§7 x2 for every energy tier above IV, limited by available essentia
 multiblock.AutomatedInfusionMatrix.tooltip.03=§eOverclock:§7 normal, uses the energy left after parallels
 multiblock.AutomatedInfusionMatrix.tooltip.04=§5Once formed, the Runic Matrix Casings turn into the runic matrix
+
+#IndustrialManaPool
+multiblock.IndustrialManaPool=Industrial Mana Pool
+multiblock.IndustrialManaPool.machine_type=Mana Infusion
+multiblock.IndustrialManaPool.tooltip.00=Processes mana pool recipes. Alchemy and conjuration need their catalyst in the input bus (not consumed)
+multiblock.IndustrialManaPool.tooltip.01=§bMana:§7 fixed per craft (see NEI), from a §aMana Hatch§7 or §aME Magic Crafting Input Hatch§7 (pattern or ME network)
+multiblock.IndustrialManaPool.tooltip.02=§bParallel:§7 x2 for every energy tier above MV, limited by available mana
+multiblock.IndustrialManaPool.tooltip.03=§eOverclock:§7 normal, uses the energy left after parallels
+
+#IndustrialRunicAltar
+multiblock.IndustrialRunicAltar=Industrial Runic Altar
+multiblock.IndustrialRunicAltar.machine_type=Runic Altar
+multiblock.IndustrialRunicAltar.tooltip.00=Processes runic altar recipes, the livingrock is part of the recipe
+multiblock.IndustrialRunicAltar.tooltip.01=§bMana:§7 fixed per craft (see NEI), from a §aMana Hatch§7 or §aME Magic Crafting Input Hatch§7 (pattern or ME network)
+multiblock.IndustrialRunicAltar.tooltip.02=§bParallel:§7 x2 for every energy tier above HV, limited by available mana
+multiblock.IndustrialRunicAltar.tooltip.03=§eOverclock:§7 normal, uses the energy left after parallels
+
+#IndustrialTerraPlate
+multiblock.IndustrialTerraPlate=Industrial Terrestrial Agglomeration Plate
+multiblock.IndustrialTerraPlate.machine_type=Terrestrial Agglomeration
+multiblock.IndustrialTerraPlate.tooltip.00=Fuses manasteel, a mana pearl and a mana diamond into terrasteel
+multiblock.IndustrialTerraPlate.tooltip.01=§bMana:§7 fixed per craft (see NEI), from a §aMana Hatch§7 or §aME Magic Crafting Input Hatch§7 (pattern or ME network)
+multiblock.IndustrialTerraPlate.tooltip.02=§bParallel:§7 x2 for every energy tier above EV, limited by available mana
+multiblock.IndustrialTerraPlate.tooltip.03=§eOverclock:§7 normal, uses the energy left after parallels
+
+#IndustrialPureDaisy
+multiblock.IndustrialPureDaisy=Industrial Pure Daisy
+multiblock.IndustrialPureDaisy.machine_type=Pure Daisy
+multiblock.IndustrialPureDaisy.tooltip.00=Purifies blocks like the Pure Daisy: stone into livingrock, wood into livingwood and more
+multiblock.IndustrialPureDaisy.tooltip.01=§bParallel:§7 x2 for every energy tier above LV
+multiblock.IndustrialPureDaisy.tooltip.02=§eOverclock:§7 normal, uses the energy left after parallels
+
+#IndustrialPetalApothecary
+multiblock.IndustrialPetalApothecary=Industrial Petal Apothecary
+multiblock.IndustrialPetalApothecary.machine_type=Petal Apothecary
+multiblock.IndustrialPetalApothecary.tooltip.00=Grows flowers from petal apothecary recipes, uses §91000 L of water§7 and seeds per craft
+multiblock.IndustrialPetalApothecary.tooltip.01=§bParallel:§7 x2 for every energy tier above LV
+multiblock.IndustrialPetalApothecary.tooltip.02=§eOverclock:§7 normal, uses the energy left after parallels
+
+#ElvenGateway
+multiblock.ElvenGateway=Elven Gateway
+multiblock.ElvenGateway.machine_type=Elven Trade
+multiblock.ElvenGateway.tooltip.00=Trades items with Alfheim like the Alfheim portal
+multiblock.ElvenGateway.tooltip.01=§bMana:§7 §b150,000§7 to open the portal once, then §b80 per second§7 while it is open, also when idle
+multiblock.ElvenGateway.tooltip.02=§7The portal closes when the mana runs out or the machine is disabled, then it has to be opened again
+multiblock.ElvenGateway.tooltip.03=§7Mana: §aMana Hatch§7 or §aME Magic Crafting Input Hatch§7 (pattern or ME network)
+multiblock.ElvenGateway.tooltip.04=§bParallel:§7 x2 for every energy tier above EV
+multiblock.ElvenGateway.tooltip.05=§eOverclock:§7 normal, uses the energy left after parallels
+multiblock.ElvenGateway.recipe_info.open_cost=Opening the portal: %s mana
+multiblock.ElvenGateway.recipe_info.drain=While open: %s mana per second
+multiblock.ElvenGateway.waila.open=§aPortal: §bopen
+multiblock.ElvenGateway.waila.closed=§aPortal: §cclosed
+multiblock.ElvenGateway.waila.drain=§aMana drain: §b%s §aper second
+multiblock.ElvenGateway.waila.open_cost=§aMana to open: §b%s
+multiblock.ElvenGateway.waila.available=§aAvailable mana: §b%s
+
+#BotanicalGreenhouse
+multiblock.BotanicalGreenhouse=Botanical Greenhouse
+multiblock.BotanicalGreenhouse.machine_type=Mana Generator
+multiblock.BotanicalGreenhouse.tooltip.00=Generating flowers in the input bus use their fuel like in Botania and make mana
+multiblock.BotanicalGreenhouse.tooltip.01=§bMana:§7 into §aME Mana Output Hatches§7 (ME network) or §aMana Hatches
+multiblock.BotanicalGreenhouse.tooltip.02=§bParallel:§7 one per flower, up to §b16§7 flowers at MV, x2 for every energy tier above MV
+multiblock.BotanicalGreenhouse.tooltip.03=§7Flowers are not consumed, passive flowers (Hydroangeas) wither after their Botania lifetime of work
+multiblock.BotanicalGreenhouse.tooltip.04=§eOverclock:§7 none, the fuel burns as long as in Botania
+multiblock.BotanicalGreenhouse.waila.mana_rate=§aMana: §b%s §aper second
+
+#ME Mana
+gtn.mana=Mana
+item.gtn.ManaCell.1k.name=1k ME Mana Storage Cell
+item.gtn.ManaCell.4k.name=4k ME Mana Storage Cell
+item.gtn.ManaCell.16k.name=16k ME Mana Storage Cell
+item.gtn.ManaCell.64k.name=64k ME Mana Storage Cell
+item.gtn.ManaCell.256k.name=256k ME Mana Storage Cell
+GTN.ManaCell.tooltip.stored=Mana: %s / %s
+GTN.ManaDisplay.tooltip.amount=%s mana
+tile.GTN_FluxManaPool.name=Fluix Mana Pool
 
 # GT machine names - standard localization keys
 gt.blockmachines.sensor_hatch.name=Sensor Hatch
@@ -631,7 +766,8 @@ gt.blockmachines.mana_hatch.name=Mana Hatch
 gt.blockmachines.aspect_hatch.name=Aspect Hatch
 gt.blockmachines.me_aspect_hatch.name=ME Aspect Hatch
 gt.blockmachines.me_wildcard_pattern_buffer.name=ME Wildcard Pattern Buffer
-gt.blockmachines.me_thaumic_crafting_input_hatch.name=ME Thaumic Crafting Input Hatch
+gt.blockmachines.me_magic_crafting_input_hatch.name=ME Magic Crafting Input Hatch
+gt.blockmachines.me_mana_output_hatch.name=ME Mana Output Hatch
 
 # Welcome message
 GTN.Welcome.header=GregTechNightmare by %s

@@ -20,6 +20,7 @@ public enum GTN_ItemList {
     AdvancedClay,
     MeteorMinerSchematic1,
     MeteorMinerSchematic2,
+    ManaStorageHousing,
     ManaProspector,
     HandyBag,
     HandyBagLarge,
@@ -50,6 +51,9 @@ public enum GTN_ItemList {
     ArborealCasing,
     SoulCasing,
     RunicMatrixCasing,
+    AlchemyConstructCasing,
+    ArcaneAssemblerCasing,
+    FluxManaPool,
     // endregion
     // region MultiBlock
     TestMultiBlock,
@@ -96,7 +100,22 @@ public enum GTN_ItemList {
     AspectHatch,
     MeAspectHatch,
     WildcardPatternBuffer,
-    ThaumicCraftingInputHatch,
+    MagicCraftingInputHatch,
+    IndustrialManaPool,
+    IndustrialRunicAltar,
+    IndustrialTerraPlate,
+    IndustrialPureDaisy,
+    IndustrialPetalApothecary,
+    ElvenGateway,
+    BotanicalGreenhouse,
+    MeManaOutputHatch,
+    MEStorage,
+    MEDataAccessHatch,
+    MEStorageCore1M,
+    MEStorageCore64M,
+    MEStorageCore4G,
+    MEStorageCore256G,
+    InfiniteStorageComponent,
     // endregion
 
     ;

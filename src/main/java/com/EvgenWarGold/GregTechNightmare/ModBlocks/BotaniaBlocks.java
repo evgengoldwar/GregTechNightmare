@@ -11,8 +11,16 @@ public enum BotaniaBlocks {
 
     // spotless:off
     LivingRock("livingrock"),
+    LivingWood("livingwood"),
+    PetalApothecary("altar"),
+    AlfPortal("alfheimPortal"),
+    NaturaPylon("pylon", 1),
     ManaPool("pool"),
     AlfGlass("elfGlass"),
+    RuneAltar("runeAltar"),
+    TerraPlate("terraPlate"),
+    AlchemyCatalyst("alchemyCatalyst"),
+    ConjurationCatalyst("conjurationCatalyst"),
         ;
     //spotless:on
 

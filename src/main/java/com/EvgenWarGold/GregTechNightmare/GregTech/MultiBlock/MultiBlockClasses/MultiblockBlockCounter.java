@@ -21,7 +21,6 @@ import com.gtnewhorizon.structurelib.structure.IStructureElementChain;
 import com.gtnewhorizon.structurelib.structure.StructureDefinition;
 
 import blockrenderer6343.client.utils.BRUtil;
-import blockrenderer6343.client.utils.ConstructableData;
 import blockrenderer6343.client.world.DummyWorld;
 import blockrenderer6343.integration.nei.StructureHacks;
 
@@ -30,13 +29,13 @@ public class MultiblockBlockCounter {
     private static final int MAX_TIERS_TO_CHECK = 50;
 
     private final Map<String, Integer> blockCounts = new HashMap<>();
-    private static final ConstructableData data = new ConstructableData();
     private final Map<IStructureElement<IConstructable>, Integer> elementCountMap = new HashMap<>();
 
     private static final String LAZY_ELEMENT = "com.gtnewhorizon.structurelib.structure.LazyStructureElement";
     private static final String ON_ELEMENT_PASS = "com.gtnewhorizon.structurelib.structure.OnElementPass";
 
-    public Map<String, Integer> getBlockCounts(IConstructable multiblock) {
+    // NEI builds tooltips concurrently, including multiple requests for the same controller.
+    public synchronized Map<String, Integer> getBlockCounts(IConstructable multiblock) {
         analyzeMultiblock(multiblock);
         return new HashMap<>(blockCounts);
     }
@@ -117,7 +116,7 @@ public class MultiblockBlockCounter {
             return;
         }
 
-        Iterable<ItemStack> stacks = getStacksForElement(multiblock, element, data);
+        Iterable<ItemStack> stacks = getStacksForElement(multiblock, element);
 
         if (stacks != null) {
             for (ItemStack stack : stacks) {
@@ -155,7 +154,7 @@ public class MultiblockBlockCounter {
     }
 
     @SuppressWarnings({ "unchecked" })
-    private <T> Iterable<ItemStack> getStacksForElement(T multi, IStructureElement<T> element, ConstructableData data) {
+    private <T> Iterable<ItemStack> getStacksForElement(T multi, IStructureElement<T> element) {
         String name = element.getClass()
             .getName();
 
@@ -173,7 +172,7 @@ public class MultiblockBlockCounter {
             if (elements == null) return Collections.emptyList();
             LinkedHashSet<ItemStack> chainStacks = new LinkedHashSet<>();
             for (IStructureElement<T> e : elements) {
-                Iterable<ItemStack> stacks = getStacksForElement(multi, e, data);
+                Iterable<ItemStack> stacks = getStacksForElement(multi, e);
                 if (stacks != null) {
                     stacks.forEach(chainStacks::add);
                 }
@@ -181,20 +180,14 @@ public class MultiblockBlockCounter {
             return chainStacks;
         }
 
-        return extractTieredBlocks(
-            multi,
-            element,
-            data,
-            getChannelFromElement((IStructureElement<IConstructable>) element));
+        return extractTieredBlocks(multi, element);
     }
 
-    private <T> LinkedHashSet<ItemStack> extractTieredBlocks(T multi, IStructureElement<T> element,
-        ConstructableData data, String channel) {
+    private <T> LinkedHashSet<ItemStack> extractTieredBlocks(T multi, IStructureElement<T> element) {
         LinkedHashSet<ItemStack> result = new LinkedHashSet<>();
         ItemStack holo = StructureHacks.HOLO_STACK.copy();
         int tier = 0;
         ItemStack lastStack = null;
-        Collection<String> channels = channel == null ? Collections.emptyList() : Collections.singletonList(channel);
 
         do {
             holo.stackSize = tier + 1;
@@ -217,13 +210,11 @@ public class MultiblockBlockCounter {
                 }
             }
 
-            data.addItemTier(firstStack, lastStack, channels, tier + 1);
             result.add(firstStack);
             lastStack = firstStack.copy();
 
             while (iterator.hasNext()) {
                 ItemStack stack = iterator.next();
-                data.addItemTier(stack, channels, tier + 1);
                 result.add(stack);
             }
 
@@ -231,30 +222,6 @@ public class MultiblockBlockCounter {
 
         } while (tier < MAX_TIERS_TO_CHECK);
 
-        data.setMaxTier(tier, channels);
         return result;
-    }
-
-    private String getChannelFromElement(IStructureElement<IConstructable> element) {
-        try {
-            Class<?> elementClass = element.getClass();
-            Field channelField;
-            try {
-                channelField = elementClass.getDeclaredField("val$channel");
-            } catch (NoSuchFieldException e1) {
-                try {
-                    channelField = elementClass.getDeclaredField("channel");
-                } catch (NoSuchFieldException e2) {
-                    return "";
-                }
-            }
-
-            channelField.setAccessible(true);
-            Object channel = channelField.get(element);
-            return channel != null ? channel.toString() : "";
-
-        } catch (Exception e) {
-            return "";
-        }
     }
 }

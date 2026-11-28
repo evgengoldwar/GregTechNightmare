@@ -1,10 +1,12 @@
 package com.EvgenWarGold.GregTechNightmare.GregTech;
 
 import com.EvgenWarGold.GregTechNightmare.GregTech.Hatch.GTN_AspectHatch;
+import com.EvgenWarGold.GregTechNightmare.GregTech.Hatch.GTN_MEDataAccessHatch;
+import com.EvgenWarGold.GregTechNightmare.GregTech.Hatch.GTN_MagicCraftingInputHatch;
 import com.EvgenWarGold.GregTechNightmare.GregTech.Hatch.GTN_ManaHatch;
 import com.EvgenWarGold.GregTechNightmare.GregTech.Hatch.GTN_MeAspectHatch;
+import com.EvgenWarGold.GregTechNightmare.GregTech.Hatch.GTN_MeManaOutputHatch;
 import com.EvgenWarGold.GregTechNightmare.GregTech.Hatch.GTN_SensorHatch;
-import com.EvgenWarGold.GregTechNightmare.GregTech.Hatch.GTN_ThaumicCraftingInputHatch;
 import com.EvgenWarGold.GregTechNightmare.GregTech.Hatch.GTN_WildcardPatternBuffer;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Example.GTN_TestMultiBlock;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Generators.EV.Magen.GTN_AirModuleMagicGenerator;
@@ -16,20 +18,27 @@ import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Generators.EV.Mage
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Generators.EV.Magen.GTN_WaterModuleMagicGenerator;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Generators.HV.GTN_VacuumNuke;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Generators.LV.GTN_CreosoteEngine;
+import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.EV.GTN_ElvenGateway;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.EV.GTN_ExtremePowerCircuitAssembler;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.EV.GTN_ImprovedSliceNSplice;
+import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.EV.GTN_IndustrialTerraPlate;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.HV.GTN_HighPowerComponentAssembler;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.HV.GTN_ImprovedAlgaeFarm;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.HV.GTN_IndustrialCrucible;
+import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.HV.GTN_IndustrialRunicAltar;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.HV.GTN_NodeEnergizer;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.IV.GTN_AutomatedInfusionMatrix;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.IV.GTN_BloodEnchanter;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.IV.GTN_LaserMeteorMiner;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.LUV.GTN_LargeArcaneAssembler;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.LV.GTN_GasCollector;
+import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.LV.GTN_IndustrialPetalApothecary;
+import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.LV.GTN_IndustrialPureDaisy;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.LV.GTN_ItemCrate;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.LV.GTN_LowPowerVoidMiner;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.LV.GTN_TreeSprouter;
+import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.MV.GTN_BotanicalGreenhouse;
+import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.MV.GTN_IndustrialManaPool;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.MV.GTN_MagicEBF;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.MV.GTN_MediumPowerAssembler;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.MV.GTN_MediumPowerBender;
@@ -43,6 +52,7 @@ import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.STEAM.G
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.UHV.GTN_UltimatePrecise;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.UV.GTN_LargeBioLab;
 import com.EvgenWarGold.GregTechNightmare.GregTech.MultiBlock.Processing.ZPM.GTN_ZeroPowerWireMill;
+import com.EvgenWarGold.GregTechNightmare.GregTech.Storage.GTN_MEStorage;
 
 public final class MachineLoader {
 
@@ -90,7 +100,17 @@ public final class MachineLoader {
         GTN_ItemList.LargeBioLab.set(new GTN_LargeBioLab(21_039, "LargeBioLab"));
         GTN_ItemList.IndustrialCrucible.set(new GTN_IndustrialCrucible(21_040, "IndustrialCrucible"));
         GTN_ItemList.AutomatedInfusionMatrix.set(new GTN_AutomatedInfusionMatrix(21_041, "AutomatedInfusionMatrix"));
-        GTN_ItemList.ThaumicCraftingInputHatch.set(new GTN_ThaumicCraftingInputHatch(21_042, "ME Thaumic Crafting Input Hatch"));
+        GTN_ItemList.MagicCraftingInputHatch.set(new GTN_MagicCraftingInputHatch(21_042, "ME Magic Crafting Input Hatch"));
+        GTN_ItemList.IndustrialManaPool.set(new GTN_IndustrialManaPool(21_043, "IndustrialManaPool"));
+        GTN_ItemList.IndustrialRunicAltar.set(new GTN_IndustrialRunicAltar(21_044, "IndustrialRunicAltar"));
+        GTN_ItemList.IndustrialTerraPlate.set(new GTN_IndustrialTerraPlate(21_045, "IndustrialTerraPlate"));
+        GTN_ItemList.IndustrialPureDaisy.set(new GTN_IndustrialPureDaisy(21_046, "IndustrialPureDaisy"));
+        GTN_ItemList.IndustrialPetalApothecary.set(new GTN_IndustrialPetalApothecary(21_047, "IndustrialPetalApothecary"));
+        GTN_ItemList.ElvenGateway.set(new GTN_ElvenGateway(21_048, "ElvenGateway"));
+        GTN_ItemList.BotanicalGreenhouse.set(new GTN_BotanicalGreenhouse(21_049, "BotanicalGreenhouse"));
+        GTN_ItemList.MeManaOutputHatch.set(new GTN_MeManaOutputHatch(21_050, "ME Mana Output Hatch"));
+        GTN_ItemList.MEStorage.set(new GTN_MEStorage(21_051, "MEStorage"));
+        GTN_ItemList.MEDataAccessHatch.set(new GTN_MEDataAccessHatch(21_052, "ME Data Access Hatch"));
         // spotless:on
     }
 }
