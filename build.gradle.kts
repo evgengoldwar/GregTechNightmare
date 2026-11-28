@@ -3,6 +3,10 @@ plugins {
     id("com.gtnewhorizons.gtnhconvention")
 }
 
+tasks.named<Test>("test") {
+    useJUnitPlatform()
+}
+
 listOf("runClient", "runClient17", "runClient21", "runClient25").forEach { taskName ->
     tasks.named<JavaExec>(taskName) {
         val filteredMessages = listOf(

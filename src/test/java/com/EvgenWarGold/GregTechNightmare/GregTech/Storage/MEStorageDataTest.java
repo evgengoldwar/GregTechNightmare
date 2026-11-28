@@ -9,13 +9,16 @@ import java.util.TreeMap;
 
 import net.minecraft.nbt.NBTTagCompound;
 
+import org.junit.jupiter.api.Test;
+
 import appeng.api.storage.data.IAEStack;
 import appeng.api.storage.data.IAEStackType;
 
 /** Runs without a Minecraft client. The ledger and NBT code are real; AE item registration is replaced by fixtures. */
 public final class MEStorageDataTest {
 
-    public static void main(String[] args) {
+    @Test
+    void storageLedger() {
         MEStorageData data = empty();
         IAEStack<?> iron = stack("item:iron");
         IAEStack<?> water = stack("fluid:water");

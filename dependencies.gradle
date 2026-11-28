@@ -55,6 +55,10 @@ dependencies {
     runtimeOnlyNonPublishable rfg.deobf("curse.maven:extra-utilities-225561:2264384")
     runtimeOnlyNonPublishable('com.github.GTNewHorizons:VisualProspecting:1.5.42:dev')
     runtimeOnlyNonPublishable("com.github.GTNewHorizons:Nutrition:1.0.1:dev")
+    //Unit tests
+    testImplementation(platform('org.junit:junit-bom:5.12.2'))
+    testImplementation('org.junit.jupiter:junit-jupiter')
+    testRuntimeOnly('org.junit.platform:junit-platform-launcher')
     def requestedTasks = gradle.startParameter.taskNames
 
     if (requestedTasks.any { it.startsWith("runClient") }) {
