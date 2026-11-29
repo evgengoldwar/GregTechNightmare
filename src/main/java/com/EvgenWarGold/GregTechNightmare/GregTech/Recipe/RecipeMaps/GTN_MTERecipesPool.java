@@ -4,6 +4,8 @@ import static com.EvgenWarGold.GregTechNightmare.Utils.GTN_OreDict.getFluid;
 import static com.EvgenWarGold.GregTechNightmare.Utils.GTN_OreDict.getPlate;
 import static com.EvgenWarGold.GregTechNightmare.Utils.GTN_OreDict.getWireGt01;
 import static com.EvgenWarGold.GregTechNightmare.Utils.GTN_RecipeUtils.getCircuits;
+import static gregtech.api.enums.Mods.Botany;
+import static gregtech.api.enums.Mods.Thaumcraft;
 import static gregtech.api.enums.TierEU.RECIPE_HV;
 import static gregtech.api.enums.TierEU.RECIPE_IV;
 import static gregtech.api.enums.TierEU.RECIPE_LuV;
@@ -47,6 +49,7 @@ public class GTN_MTERecipesPool {
             });
 
         // Mana Hatch
+		if (Botany.isModLoaded() && Thaumcraft.isModLoaded()) {
         addCraftingRecipe(
             GTN_ItemList.ManaHatch.get(1),
             new Object[]{
@@ -59,7 +62,7 @@ public class GTN_MTERecipesPool {
                 'C', getPlate(Materials.Thaumium),
                 'E', ThaumcraftBlocks.AlchemicalConstruct.getItemStack(),
                 'G', ItemList.Conveyor_Module_MV.get(1)
-            });
+		}); }
         // ME Wildcard Pattern Buffer
         GTValues.RA.stdBuilder()
             .metadata(RESEARCH_ITEM, ItemList.Hatch_CraftingInput_Bus_ME_ItemOnly.get(1))
@@ -82,6 +85,7 @@ public class GTN_MTERecipesPool {
             .addTo(GTRecipeConstants.AssemblyLine);
 
         // ME Magic Crafting Input Hatch
+		if (Botany.isModLoaded() && Thaumcraft.isModLoaded()) {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 ItemList.Hatch_Input_Bus_ME.get(1),
@@ -106,7 +110,7 @@ public class GTN_MTERecipesPool {
             .itemOutputs(GTN_ItemList.MeManaOutputHatch.get(1))
             .eut(RECIPE_HV)
             .duration(20 * 30)
-            .addTo(RecipeMaps.assemblerRecipes);
+		.addTo(RecipeMaps.assemblerRecipes); }
 
         // Item Crate
         addCraftingRecipe(

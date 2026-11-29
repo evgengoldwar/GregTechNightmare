@@ -1,6 +1,8 @@
 package com.EvgenWarGold.GregTechNightmare.GregTech.Recipe.RecipeMaps;
 
 import static com.EvgenWarGold.GregTechNightmare.Utils.GTN_InventoryUtils.createItem;
+import static gregtech.api.enums.Mods.BloodMagic;
+import static gregtech.api.enums.Mods.Botany;
 import static gregtech.api.enums.TierEU.RECIPE_IV;
 import static gregtech.api.enums.TierEU.RECIPE_LuV;
 import static gregtech.api.util.GTModHandler.addCraftingRecipe;
@@ -31,6 +33,7 @@ public class GTN_META_ITEM_01_RecipesPool {
             });
 
         // Meteor Miner Schematic Tier I
+		if (Botany.isModLoaded()) {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 ItemList.Shape_Empty.get(64),
@@ -43,9 +46,10 @@ public class GTN_META_ITEM_01_RecipesPool {
 
             .eut(RECIPE_IV)
             .duration(20 * 60)
-            .addTo(RecipeMaps.assemblerRecipes);
+		.addTo(RecipeMaps.assemblerRecipes); }
 
         // Meteor Miner Schematic Tier II
+		if (BloodMagic.isModLoaded()) {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTN_ItemList.MeteorMinerSchematic1.get(1),
@@ -58,7 +62,7 @@ public class GTN_META_ITEM_01_RecipesPool {
 
             .eut(RECIPE_LuV)
             .duration(20 * 60)
-            .addTo(RecipeMaps.assemblerRecipes);
+		.addTo(RecipeMaps.assemblerRecipes); }
 
         //spotless:on
     }

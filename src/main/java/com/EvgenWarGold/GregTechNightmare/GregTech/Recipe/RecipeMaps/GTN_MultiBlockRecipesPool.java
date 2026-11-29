@@ -13,6 +13,10 @@ import static com.EvgenWarGold.GregTechNightmare.Utils.GTN_OreDict.getWireGt01;
 import static com.EvgenWarGold.GregTechNightmare.Utils.GTN_OreDict.getWireGt16;
 import static com.EvgenWarGold.GregTechNightmare.Utils.GTN_RecipeUtils.getCircuit;
 import static com.EvgenWarGold.GregTechNightmare.Utils.GTN_RecipeUtils.getCircuits;
+import static gregtech.api.enums.Mods.BloodMagic;
+import static gregtech.api.enums.Mods.Botany;
+import static gregtech.api.enums.Mods.Thaumcraft;
+import static gregtech.api.enums.Mods.ThaumicEnergistics;
 import static gregtech.api.enums.TierEU.RECIPE_EV;
 import static gregtech.api.enums.TierEU.RECIPE_HV;
 import static gregtech.api.enums.TierEU.RECIPE_IV;
@@ -163,15 +167,17 @@ public class GTN_MultiBlockRecipesPool {
             });
 
         // Node Energizer
+		        if (Thaumcraft.isModLoaded()) {
         addCraftingRecipe(
             GTN_ItemList.NodeEnergizer.get(1),
             new Object[]{"ABA", "BCB", "ABA",
                 'A', GTN_Casings.MagicCasing.getItemStack(),
                 'B', ItemList.Field_Generator_HV.get(1),
                 'C', OrePrefixes.frameGt.get(Materials.Thaumium)
-            });
+				}); }
 
         // Large Arcane Assembler
+		        if (Thaumcraft.isModLoaded()) {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTN_Casings.MagicCasing.getItemStack(32),
@@ -185,7 +191,7 @@ public class GTN_MultiBlockRecipesPool {
 
             .eut(RECIPE_LuV)
             .duration(150 * 60)
-            .addTo(RecipeMaps.assemblerRecipes);
+				.addTo(RecipeMaps.assemblerRecipes); }
 
         // Tree Sprouter
         GTValues.RA.stdBuilder()
@@ -314,6 +320,7 @@ public class GTN_MultiBlockRecipesPool {
             });
 
         // Laser Meteor Miner
+		if (Thaumcraft.isModLoaded()) {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTN_ItemList.LowPowerVoidMiner.get(16),
@@ -330,9 +337,11 @@ public class GTN_MultiBlockRecipesPool {
 
             .eut(RECIPE_IV)
             .duration(20 * 60)
-            .addTo(RecipeMaps.assemblerRecipes);
+				.addTo(RecipeMaps.assemblerRecipes);
+		}
 
         // Blood Enchanter
+		        if (BloodMagic.isModLoaded() && Thaumcraft.isModLoaded() && ThaumicEnergistics.isModLoaded()) {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTN_Casings.RobustTungstenSteelMachineCasing.getItemStack(8),
@@ -345,7 +354,7 @@ public class GTN_MultiBlockRecipesPool {
             .itemOutputs(GTN_ItemList.BloodEnchanter.get(1))
             .eut(RECIPE_IV)
             .duration(120 * 20)
-            .addTo(RecipeMaps.assemblerRecipes);
+				.addTo(RecipeMaps.assemblerRecipes);}
 
         // Vacuum Nuke
         GTValues.RA.stdBuilder()
@@ -429,6 +438,7 @@ public class GTN_MultiBlockRecipesPool {
             .addTo(GTRecipeConstants.AssemblyLine);
 
         // Magic EBF
+		if (Botany.isModLoaded() && Thaumcraft.isModLoaded()) {
         addCraftingRecipe(
             GTN_ItemList.MagicEBF.get(1),
             new Object[]{
@@ -440,7 +450,7 @@ public class GTN_MultiBlockRecipesPool {
                 'C', GTN_Casings.MagicCasing.getItemStack(),
                 'D', getCircuit(Materials.MV),
                 'G', getGearGt(Materials.Void)
-            });
+		});}
 
         // Large BioLab
         GTValues.RA.stdBuilder()
@@ -461,6 +471,7 @@ public class GTN_MultiBlockRecipesPool {
             .addTo(RecipeMaps.assemblerRecipes);
 
         // Industrial Crucible
+		if (Thaumcraft.isModLoaded()) {	
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTN_Casings.MagicCasing.getItemStack(16),
@@ -488,9 +499,10 @@ public class GTN_MultiBlockRecipesPool {
             .itemOutputs(GTN_ItemList.AutomatedInfusionMatrix.get(1))
             .eut(RECIPE_IV)
             .duration(20 * 120)
-            .addTo(RecipeMaps.assemblerRecipes);
+		.addTo(RecipeMaps.assemblerRecipes); }
 
         // Industrial Mana Pool
+		if (Botany.isModLoaded() && Thaumcraft.isModLoaded()) {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTN_Casings.MagicCasing.getItemStack(16),
@@ -562,7 +574,7 @@ public class GTN_MultiBlockRecipesPool {
             .itemOutputs(GTN_ItemList.IndustrialPetalApothecary.get(1))
             .eut(RECIPE_LV)
             .duration(20 * 30)
-            .addTo(RecipeMaps.assemblerRecipes);
+				.addTo(RecipeMaps.assemblerRecipes);
 
         // Elven Gateway
         GTValues.RA.stdBuilder()
@@ -592,7 +604,7 @@ public class GTN_MultiBlockRecipesPool {
             .itemOutputs(GTN_ItemList.BotanicalGreenhouse.get(1))
             .eut(RECIPE_MV)
             .duration(20 * 60)
-            .addTo(RecipeMaps.assemblerRecipes);
+		.addTo(RecipeMaps.assemblerRecipes);}
 
         // ME Storage
         GTValues.RA.stdBuilder()

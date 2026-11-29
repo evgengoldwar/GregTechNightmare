@@ -34,6 +34,7 @@ import appeng.api.util.DimensionalCoord;
 import appeng.me.helpers.AENetworkProxy;
 import appeng.me.helpers.IGridProxyable;
 import appeng.util.IterationCounter;
+import cpw.mods.fml.common.Optional;
 import gregtech.api.enums.Textures;
 import gregtech.api.interfaces.IIconContainer;
 import gregtech.api.interfaces.ITexture;
@@ -49,6 +50,8 @@ import thaumcraft.api.aspects.AspectList;
 import thaumcraft.api.aspects.IAspectContainer;
 import thaumicenergistics.common.storage.AEEssentiaStack;
 
+@Optional.InterfaceList({ @Optional.Interface(iface = "thaumcraft.api.aspects.IAspectContainer", modid = "Thaumcraft"),
+    @Optional.Interface(iface = "thaumcraft.api.aspects.IEssentiaTransport", modid = "Thaumcraft") })
 @IMetaTileEntity.SkipGenerateDescription
 public class GTN_MeAspectHatch extends MTEHatch implements IAspectContainer, IActionHost, IGridProxyable {
 
