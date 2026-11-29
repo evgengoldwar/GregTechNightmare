@@ -1,5 +1,8 @@
 package com.EvgenWarGold.GregTechNightmare.GregTech.Recipe.MetaData;
 
+import static gregtech.api.enums.Mods.Botany;
+import static gregtech.api.enums.Mods.Thaumcraft;
+
 import net.minecraftforge.fluids.FluidStack;
 
 import gregtech.api.recipe.RecipeMetadataKey;
@@ -8,16 +11,23 @@ import thaumcraft.api.aspects.AspectList;
 
 public class SimpleMetaData {
 
-    public static final RecipeMetadataKey<AspectList> ASPECT_COST = new GTN_AspectCostMetadataKey();
+    public static final RecipeMetadataKey<AspectList> ASPECT_COST = Thaumcraft.isModLoaded()
+        ? new GTN_AspectCostMetadataKey()
+        : null;
 
-    public static final RecipeMetadataKey<Integer> MANA_COST = new GTN_ManaCostMetadataKey();
+    public static final RecipeMetadataKey<Integer> MANA_COST = Botany.isModLoaded() ? new GTN_ManaCostMetadataKey()
+        : null;
 
-    public static final RecipeMetadataKey<Integer> MANA_OUTPUT = new GTN_ManaOutputMetadataKey();
+    public static final RecipeMetadataKey<Integer> MANA_OUTPUT = Botany.isModLoaded() ? new GTN_ManaOutputMetadataKey()
+        : null;
 
-    public static final RecipeMetadataKey<Integer> FLOWER_LIFETIME = new GTN_FlowerLifetimeMetadataKey();
+    public static final RecipeMetadataKey<Integer> FLOWER_LIFETIME = Botany.isModLoaded()
+        ? new GTN_FlowerLifetimeMetadataKey()
+        : null;
 
-    public static final RecipeMetadataKey<String> RESEARCH_KEY = SimpleRecipeMetadataKey
-        .create(String.class, "research_key");
+    public static final RecipeMetadataKey<String> RESEARCH_KEY = Thaumcraft.isModLoaded()
+        ? SimpleRecipeMetadataKey.create(String.class, "research_key")
+        : null;
 
     public static final RecipeMetadataKey<Integer> MULTIBLOCK_TIER = SimpleRecipeMetadataKey
         .create(Integer.class, "multiblock_tier");

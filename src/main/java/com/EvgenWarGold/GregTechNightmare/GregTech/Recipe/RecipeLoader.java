@@ -1,5 +1,8 @@
 package com.EvgenWarGold.GregTechNightmare.GregTech.Recipe;
 
+import static gregtech.api.enums.Mods.Botany;
+import static gregtech.api.enums.Mods.Thaumcraft;
+
 import com.EvgenWarGold.GregTechNightmare.GregTech.Recipe.RecipeMaps.AdvancedAssemblyLineRecipesPool;
 import com.EvgenWarGold.GregTechNightmare.GregTech.Recipe.RecipeMaps.AdvancedBBFRecipesPool;
 import com.EvgenWarGold.GregTechNightmare.GregTech.Recipe.RecipeMaps.AdvancedCokeOvenRecipesPool;
@@ -25,9 +28,11 @@ public class RecipeLoader {
         GTN_META_BLOCK_CASING_01_RecipesPool.init();
         AdvancedBBFRecipesPool.init();
         AdvancedCokeOvenRecipesPool.init();
-        LargeArcaneAssemblerRecipesPool.init();
-        GTN_ThaumcraftRecipesPool.init();
-        GTN_BotaniaRecipesPool.init();
+        if (Thaumcraft.isModLoaded() && Botany.isModLoaded()) {
+            LargeArcaneAssemblerRecipesPool.init();
+            GTN_ThaumcraftRecipesPool.init();
+            GTN_BotaniaRecipesPool.init();
+        }
         GasCollectorRecipesPool.init();
         VacuumNukeRecipesPool.init();
         ImprovedAlgaeFarmRecipesPool.init();

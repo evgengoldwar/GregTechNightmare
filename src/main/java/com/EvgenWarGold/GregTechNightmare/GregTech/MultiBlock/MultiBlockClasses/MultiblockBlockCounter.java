@@ -198,9 +198,17 @@ public class MultiblockBlockCounter {
 
             Iterator<ItemStack> iterator = toPlace.getStacks()
                 .iterator();
-            if (!iterator.hasNext()) break;
 
-            ItemStack firstStack = iterator.next();
+            ItemStack firstStack = null;
+            while (iterator.hasNext()) {
+                ItemStack candidate = iterator.next();
+                if (candidate != null && candidate.getItem() != null) {
+                    firstStack = candidate;
+                    break;
+                }
+            }
+
+            if (firstStack == null) break;
 
             if (lastStack != null) {
                 long currentHash = BRUtil.hashStack(firstStack);
@@ -215,7 +223,9 @@ public class MultiblockBlockCounter {
 
             while (iterator.hasNext()) {
                 ItemStack stack = iterator.next();
-                result.add(stack);
+                if (stack != null && stack.getItem() != null) {
+                    result.add(stack);
+                }
             }
 
             tier++;

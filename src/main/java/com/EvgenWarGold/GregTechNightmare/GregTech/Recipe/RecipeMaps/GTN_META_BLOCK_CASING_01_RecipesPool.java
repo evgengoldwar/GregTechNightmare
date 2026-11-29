@@ -4,6 +4,7 @@ import static com.EvgenWarGold.GregTechNightmare.Utils.GTN_InventoryUtils.create
 import static com.EvgenWarGold.GregTechNightmare.Utils.GTN_InventoryUtils.setStackSize;
 import static com.EvgenWarGold.GregTechNightmare.Utils.GTN_OreDict.getFrameGt;
 import static com.EvgenWarGold.GregTechNightmare.Utils.GTN_OreDict.getPlate;
+import static gregtech.api.enums.Mods.Thaumcraft;
 import static gregtech.api.enums.TierEU.RECIPE_EV;
 import static gregtech.api.enums.TierEU.RECIPE_HV;
 import static gregtech.api.enums.TierEU.RECIPE_LV;
@@ -70,6 +71,7 @@ public class GTN_META_BLOCK_CASING_01_RecipesPool {
             .addTo(RecipeMaps.assemblerRecipes);
 
         // Runic Matrix Casing
+if (Thaumcraft.isModLoaded()) {	
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTN_Casings.MagicCasing.getItemStack(1),
@@ -108,7 +110,7 @@ public class GTN_META_BLOCK_CASING_01_RecipesPool {
 
             .eut(RECIPE_EV)
             .duration(20 * 10)
-            .addTo(RecipeMaps.assemblerRecipes);
+		.addTo(RecipeMaps.assemblerRecipes); }
 
         // Data Drive Machine Casing
         GTValues.RA.stdBuilder()
