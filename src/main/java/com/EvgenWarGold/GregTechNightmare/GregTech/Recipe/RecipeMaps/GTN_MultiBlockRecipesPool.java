@@ -320,6 +320,7 @@ public class GTN_MultiBlockRecipesPool {
             });
 
         // Laser Meteor Miner
+		if (Thaumcraft.isModLoaded()) {
         GTValues.RA.stdBuilder()
             .itemInputs(
                 GTN_ItemList.LowPowerVoidMiner.get(16),
@@ -336,7 +337,8 @@ public class GTN_MultiBlockRecipesPool {
 
             .eut(RECIPE_IV)
             .duration(20 * 60)
-            .addTo(RecipeMaps.assemblerRecipes);
+				.addTo(RecipeMaps.assemblerRecipes);
+		}
 
         // Blood Enchanter
 		        if (BloodMagic.isModLoaded() && Thaumcraft.isModLoaded() && ThaumicEnergistics.isModLoaded()) {
