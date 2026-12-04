@@ -537,6 +537,7 @@ GTN.Hatch.MeManaOutputHatch.waila.buffer=Mana in buffer: §b%s
 
 #Others
 GTN.TooltipBuilder.basic_info=Basic Info:
+GTN.TooltipBuilder.AddedBy=Added by
 GTN.TooltipBuilder.ExoticHatch=Multi-Amp | Laser Hatch
 GTN.TooltipBuilder.ExoticOrEnergyHatch=Multi-Amp | Laser | Energy Hatch
 GTN.TooltipBuilder.DynamoOrBufferedHatch=Dynamo | Buffered Hatch

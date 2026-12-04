@@ -23,7 +23,6 @@ public class GTN_MultiBlockTooltipBuilder extends MultiblockTooltipBuilder {
 
     private static final String HOLD = tr("GT5U.MBTT.Hold");
     private static final String DISPLAY = tr("GT5U.MBTT.Display");
-    private static final String ADDED_BY = tr("GT5U.MBTT.Mod");
     private static final String MACHINE_TYPE = tr("GT5U.MBTT.MachineType");
     private static final String TAB = "   ";
     private static final String COLON = ": ";
@@ -388,7 +387,7 @@ public class GTN_MultiBlockTooltipBuilder extends MultiblockTooltipBuilder {
             final String authorTag = "Author: ";
             final StringBuilder sb = new StringBuilder();
             sb.append(EnumChatFormatting.GRAY);
-            sb.append(ADDED_BY);
+            sb.append(tr("GTN.TooltipBuilder.AddedBy"));
             sb.append(COLON);
             for (int i = 0; i < authors.length; i++) {
                 String author = authors[i];
